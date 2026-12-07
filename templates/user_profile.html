@@ -1,0 +1,64 @@
+<!-- filepath: d:\Sky Image\templates\user_profile.html -->
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <img src="{{ url_for('static', filename=user.avatar_url or 'avatars/avt.jpg') }}" alt="Avatar" class="avatar">
+        </div>
+        <div class="profile-info">
+            <h1>{{ user.username }}</h1>
+            <p><strong>Bio:</strong> {{ user.bio or "Not provided" }}</p>
+            <p><strong>Social Links:</strong> 
+                {% if user.social_links %}
+                    <a href="{{ user.social_links }}" target="_blank">{{ user.social_links }}</a>
+                {% else %}
+                    Not provided
+                {% endif %}
+            </p>
+            <div class="follow-actions">
+                {% if user.user_id != session.get('user_id') %}
+                    {% if is_following %}
+                        <form method="POST" action="{{ url_for('follow_action', user_id=user.user_id, action='unfollow') }}">
+                            <button type="submit" class="btn-unfollow">Hủy theo dõi</button>
+                        </form>
+                    {% else %}
+                        <form method="POST" action="{{ url_for('follow_action', user_id=user.user_id, action='follow') }}">
+                            <button type="submit" class="btn-follow">Theo dõi</button>
+                        </form>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="uploaded-photos">
+        <h2>Photos by {{ user.username }}</h2>
+        {% if photos %}
+            <div class="photo-gallery">
+                {% for photo in photos %}
+                    <div class="photo-item">
+                        <a href="{{ url_for('photo_details', photo_id=photo.photo_id) }}">
+                            <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" alt="{{ photo.title }}">
+                        </a>
+                        <div class="photo-details">
+                            <p><strong>{{ photo.title }}</strong></p>
+                            <p>{{ photo.description }}</p>
+                            {% if photo.price != 0 %}
+                                <span class="photo-price">{{ photo.price }} VNĐ</span>
+                            {% endif %}
+                        </div>
+                        <div class="photo-actions">
+                            <button class="btn-like" data-photo-id="{{ photo.photo_id }}">❤️ {{ photo.like_count }}</button>
+                            <a href="{{ url_for('photo_details', photo_id=photo.photo_id) }}" class="btn-comment">💬 {{ photo.comment_count }}</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>{{ user.username }} hasn't uploaded any photos yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

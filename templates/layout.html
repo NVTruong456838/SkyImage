@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Images</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/logo_title.png') }}" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="SkyImage Logo" class="logo">
+        </div>
+        <nav class="navbar">
+            <a href="/" class="nav-link"><i class="fas fa-home"></i> Trang chủ</a>
+            <a href="/search" class="nav-link"><i class="fas fa-search"></i> Tìm kiếm</a>
+            <a href="/uploads" class="nav-link"><i class="fas fa-upload"></i> Tải lên</a>
+            <a href="/profile" class="nav-link"><i class="fas fa-user"></i> Hồ sơ</a>
+            <a href="/notifications" class="nav-link"><i class="fas fa-bell"></i> Thông báo</a>
+            <a href="/more" class="nav-link"><i class="fas fa-ellipsis-h"></i> Thêm</a>
+        </nav>
+    </header>
+    <main>
+        {% block body %}
+        {% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='js/js.js') }}"></script>
+</body>
+</html>

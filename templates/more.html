@@ -1,0 +1,23 @@
+<!-- filepath: d:\Sky Image\templates\more.html -->
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="more-container">
+    <h1>Tùy chọn bổ sung</h1>
+    <ul class="more-options">
+        <li><a href="{{ url_for('link_paypal') }}" class="more-link"><i class="fas fa-link"></i> Liên kết PayPal</a></li>
+        <li><a href="{{ url_for('notifications') }}" class="more-link"><i class="fas fa-bell"></i> Thông báo</a></li>
+        <li><a href="{{ url_for('transactions') }}" class="more-link"><i class="fas fa-history"></i> Lịch sử giao dịch</a></li>
+        <li>
+            <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+                <button type="submit" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+            </form>
+        </li>
+        <li>
+            <form method="POST" action="{{ url_for('delete_account') }}" class="delete-account-form" onsubmit="return confirm('Bạn có chắc chắn muốn xóa tài khoản không? Hành động này không thể hoàn tác!');">
+                <button type="submit" class="btn-delete-account"><i class="fas fa-trash"></i> Xóa tài khoản</button>
+            </form>
+        </li>
+    </ul>
+</div>
+{% endblock %}

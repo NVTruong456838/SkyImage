@@ -1,0 +1,68 @@
+<!-- filepath: d:\Sky Image\templates\admin.html -->
+{% extends "layout.html" %}
+
+{% block body %}
+{% if session.get('is_admin') %}
+<div class="admin-dashboard">
+    <h1>Quản trị hệ thống</h1>
+
+    <h2>Quản lý người dùng</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên người dùng</th>
+                <th>Email</th>
+                <th>PayPal</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.user_id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.paypal_email or "Chưa liên kết" }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('delete_user', user_id=user.user_id) }}">
+                        <button type="submit" onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?');">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Quản lý ảnh</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tiêu đề</th>
+                <th>Người đăng</th>
+                <th>Giá</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for photo in photos %}
+            <tr>
+                <td>{{ photo.photo_id }}</td>
+                <td>{{ photo.title }}</td>
+                <td>{{ photo.user_id }}</td>
+                <td>{{ photo.price }} VNĐ</td>
+                <td>
+                    <form method="POST" action="{{ url_for('delete_photo', photo_id=photo.photo_id) }}">
+                        <button type="submit" onclick="return confirm('Bạn có chắc chắn muốn xóa ảnh này?');">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>Bạn không có quyền truy cập vào trang này.</p>
+{% endif %}
+{% endblock %}

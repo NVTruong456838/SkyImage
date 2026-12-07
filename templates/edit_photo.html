@@ -1,0 +1,39 @@
+<!-- filepath: d:\Sky Image\templates\edit_photo.html -->
+{% extends "layout.html" %}
+{% block body %}
+
+<!-- Hiển thị hình ảnh hiện tại -->
+<div class="photo-preview">
+    <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" alt="Photo Preview" class="photo-preview-img">
+</div>
+
+<form method="POST" action="{{ url_for('edit_photo', photo_id=photo.photo_id) }}">
+    <div class="form-group">
+        <label for="title">Tiêu đề:</label>
+        <input type="text" id="title" name="title" value="{{ photo.title }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Mô tả:</label>
+        <textarea id="description" name="description" required>{{ photo.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="price">Giá (VNĐ):</label>
+        <input type="number" id="price" name="price" value="{{ photo.price }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="is_public">Chế độ:</label>
+        <select id="is_public" name="is_public">
+            <option value="1" {% if photo.is_public == 1 %}selected{% endif %}>Công khai</option>
+            <option value="0" {% if photo.is_public == 0 %}selected{% endif %}>Riêng tư</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn-submit">Lưu thay đổi</button>
+</form>
+
+<a href="{{ url_for('profile') }}" class="btn-cancel">Quay lại hồ sơ</a>
+
+{% endblock %}

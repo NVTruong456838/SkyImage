@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {% if user.avatar_url %}
+                <img src="{{ url_for('static', filename=user.avatar_url) }}" alt="Avatar">
+            {% else %}
+                <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Default Avatar">
+            {% endif %}
+        </div>
+        <div class="profile-info">
+            <h1>{{ user.username }}</h1>
+            <p><strong>Bio:</strong> {{ user.bio or "Not provided" }}</p>
+            <p><strong>Social Links:</strong> 
+                {% if user.social_links %}
+                    <a href="{{ user.social_links }}" target="_blank">{{ user.social_links }}</a>
+                {% else %}
+                    Not provided
+                {% endif %}
+            </p>
+            {% if user.paypal_email %}
+            <p>PayPal: {{ user.paypal_email }}</p>
+            {% else %}
+            <p>PayPal: Chưa liên kết</p>
+            <a href="{{ url_for('link_paypal') }}">Liên kết ngay</a>
+            {% endif %}
+            <a href="{{ url_for('edit_profile') }}" class="btn-edit-profile">✏️ Edit Profile</a>
+        </div>
+    </div>
+
+    <div class="uploaded-photos">
+        <h2>Your Uploaded Photos</h2>
+        {% if photos %}
+            <div class="photo-gallery">
+                {% for photo in photos %}
+                    <div class="photo-item">
+                        <a href="{{ url_for('photo_details', photo_id=photo['photo_id']) }}">
+                            <img src="{{ url_for('static', filename='uploads/' + photo['filename']) }}" alt="{{ photo['title'] }}">
+                        </a>
+                        <div class="photo-details">
+                            <p><strong>{{ photo['title'] }}</strong></p>
+                            <p>{{ photo['description'] }}</p>
+                            {% if photo['price'] != 0 %}
+                                <button class="btn-price">{{ photo['price'] }} VNĐ</button>
+                                {% if session.get('user_id') != photo['user_id'] %}
+                                    <a href="{{ url_for('buy_photo', photo_id=photo['photo_id']) }}" class="btn-buy-photo">Mua với PayPal</a>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                        <div class="photo-actions">
+                            <a href="{{ url_for('edit_photo', photo_id=photo['photo_id']) }}" class="btn-edit-photo">✏️ Edit Photo</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>You haven't uploaded any photos yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

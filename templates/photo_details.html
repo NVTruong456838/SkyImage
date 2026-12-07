@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="photo-details-container">
+    <div class="photo-details">
+        <div class="photo-image-container">
+            <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" alt="{{ photo.title }}">
+        </div>
+        <div class="photo-author">
+            <a href="{{ url_for('user_profile', username=photo.username) }}">
+                {% if photo.avatar_url %}
+                    <img src="{{ url_for('static', filename=photo.avatar_url) }}" alt="Avatar" class="avatar">
+                {% else %}
+                    <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Default Avatar" class="avatar">
+                {% endif %}
+            </a>
+            <a href="{{ url_for('user_profile', username=photo.username) }}">
+                <span>{{ photo.username }}</span>
+            </a>
+        </div>
+        <h2>{{ photo.title }}</h2>
+        <p>{{ photo.description }}</p>
+        <!-- Nút hiển thị giá -->
+        {% if photo.price != 0 %}
+            {% if session.get('user_id') != photo.user_id %}
+                <a href="{{ url_for('buy_photo', photo_id=photo.photo_id) }}" class="btn-price">
+                    {{ photo.price }} VNĐ - Mua với PayPal
+                </a>
+            {% else %}
+                <span class="btn-price disabled">
+                    {{ photo.price }} VNĐ - Bạn không thể mua ảnh của mình
+                </span>
+            {% endif %}
+        {% endif %}
+        {% if session.get('user_id') == photo.user_id %}
+            <a href="{{ url_for('edit_photo', photo_id=photo.photo_id) }}" class="btn-edit-photo">✏️ Edit Photo</a>
+        {% endif %}
+        <div class="photo-actions">
+            <button class="btn-like" data-photo-id="{{ photo.photo_id }}" style="color: {% if is_liked %}red{% else %}gray{% endif %};">
+                ❤️ <span class="like-count">{{ like_count }}</span>
+            </button>
+            <a href="#comments-section" class="btn-comment">💬 {{ comments|length }}</a>
+        </div>
+    </div>
+
+    {% if session.get('user_id') %}
+    <div class="comment-form">
+        <form method="POST" action="{{ url_for('photo_details', photo_id=photo.photo_id) }}">
+            <input type="hidden" name="photo_id" value="{{ photo.photo_id }}">
+            <textarea name="content" placeholder="Nhập bình luận của bạn tại đây ..." required></textarea>
+            <button type="submit">Đăng</button>
+        </form>
+    </div>
+    {% else %}
+        <p>Bạn cần <a href="{{ url_for('login') }}">đăng nhập</a> để thực hiện bình luận.</p>
+    {% endif %}
+</div>
+
+<div id="comments-section" class="photo-comments">
+    {% if comments %}
+        <ul style="list-style: none; padding: 0;">
+            {% for comment in comments %}
+                <li style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <a href="{{ url_for('user_profile', username=comment.username) }}">
+                        {% if comment.avatar_url %}
+                            <img src="{{ url_for('static', filename=comment.avatar_url) }}" alt="Avatar" class="avatar" style="width: 40px; height: 40px; border-radius: 50%; margin-right: 10px;">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Default Avatar" class="avatar" style="width: 40px; height: 40px; border-radius: 50%; margin-right: 10px;">
+                        {% endif %}
+                    </a>
+                    <div>
+                        <a href="{{ url_for('user_profile', username=comment.username) }}">
+                            <strong>{{ comment.username }}</strong>
+                        </a><br>
+                        {{ comment.content }}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Chưa có bình luận nào.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+<!-- filepath: d:\Sky Image\templates\transactions.html -->
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="transactions-container">
+    <h1>Lịch sử giao dịch</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Ảnh</th>
+                <th>Người bán</th>
+                <th>Số tiền</th>
+                <th>Trạng thái</th>
+                <th>Ngày</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.photo_title }}</td>
+                <td>{{ transaction.seller_username }}</td>
+                <td>{{ transaction.amount }} USD</td>
+                <td>{{ transaction.status }}</td>
+                <td>{{ transaction.create_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

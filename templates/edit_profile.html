@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="profile-container">
+    <form method="POST" action="{{ url_for('edit_profile') }}" enctype="multipart/form-data">
+        <!-- Ảnh đại diện -->
+        <div class="form-group">
+            <label for="avatar">Ảnh đại diện:</label>
+            {% if user.avatar_url %}
+                <img src="{{ url_for('static', filename=user.avatar_url) }}" alt="Avatar" class="avatar-preview">
+            {% else %}
+                <img src="{{ url_for('static', filename='default-avatar.png') }}" alt="Default Avatar" class="avatar-preview">
+            {% endif %}
+            <input type="file" id="avatar" name="avatar" accept="image/*">
+        </div>
+
+        <!-- Tiểu sử -->
+        <div class="form-group">
+            <label for="bio">Tiểu sử:</label>
+            <textarea id="bio" name="bio" placeholder="Nhập tiểu sử của bạn...">{{ user.bio }}</textarea>
+        </div>
+
+        <!-- Liên kết mạng xã hội -->
+        <div class="form-group">
+            <label for="social_links">Liên kết mạng xã hội:</label>
+            <input type="text" id="social_links" name="social_links" placeholder="Nhập liên kết mạng xã hội" value="{{ user.social_links }}">
+        </div>
+
+        <!-- Nút lưu thay đổi -->
+        <button type="submit" class="btn-submit">Lưu thay đổi</button>
+    </form>
+
+    <!-- Nút hủy -->
+    <a href="{{ url_for('profile') }}" class="btn-cancel">Hủy</a>
+</div>
+{% endblock %}

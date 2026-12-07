@@ -1,0 +1,19 @@
+<!-- filepath: d:\Sky Image\templates\notifications.html -->
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="notifications-container">
+    <h1>Thông báo</h1>
+    <form method="POST" action="{{ url_for('mark_notifications_as_read') }}">
+        <button type="submit" class="btn-mark-read">Đánh dấu tất cả là đã đọc</button>
+    </form>
+    <ul class="notifications-list">
+        {% for notification in notifications %}
+            <li class="{% if notification.is_read == 0 %}unread{% else %}read{% endif %}">
+                <p>{{ notification.content }}</p>
+                <small>{{ notification.create_at }}</small>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

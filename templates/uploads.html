@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="upload-container">
+    <h1>Upload New Photo</h1>
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
+        <div class="form-group">
+            <label for="image">Chọn ảnh:</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="title">Tiêu đề:</label>
+            <input type="text" id="title" name="title" placeholder="Nhập tiêu đề" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Mô tả:</label>
+            <textarea id="description" name="description" placeholder="Nhập mô tả"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Giá (VNĐ):</label>
+            <input type="number" id="price" name="price" placeholder="Nhập giá (0 nếu miễn phí)" min="0" required>
+        </div>
+
+        <div class="form-group">
+            <label for="is_public">Chế độ công khai:</label>
+            <select id="is_public" name="is_public" required>
+                <option value="1">Công khai</option>
+                <option value="0">Riêng tư</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-upload">Upload</button>
+    </form>
+</div>
+
+{% endblock %}

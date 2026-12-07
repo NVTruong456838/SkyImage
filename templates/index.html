@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="photo-gallery">
+    {% for photo in photos %}
+        <div class="photo-item">
+            <!-- Link ảnh đến photo_details -->
+            <a href="{{ url_for('photo_details', photo_id=photo.photo_id) }}">
+                <img src="{{ url_for('static', filename='uploads/' + photo.filename) }}" alt="{{ photo.title }}" class="photo-thumbnail">
+            </a>
+            <div class="photo-author">
+                <!-- Link avatar đến user_profile -->
+                <a href="{{ url_for('user_profile', username=photo.username) }}">
+                    <img src="{{ url_for('static', filename=photo.avatar_url or 'avatars/avt.jpg') }}" alt="Avatar" class="avatar">
+                </a>
+                <!-- Link username đến user_profile -->
+                <a href="{{ url_for('user_profile', username=photo.username) }}">
+                    <span>{{ photo.username }}</span>
+                </a>
+                <!-- Nút hiển thị giá -->
+                {% if photo.price != 0 %}
+                    <a href="{{ url_for('photo_details', photo_id=photo.photo_id) }}" class="btn-price">{{ photo.price }} VNĐ</a>
+                {% endif %}
+            </div>
+            <div class="photo-actions">
+                <!-- Nút "tim" -->
+                <button class="btn-like" data-photo-id="{{ photo.photo_id }}" style="color: {% if photo.is_liked %}red{% else %}gray{% endif %};">
+                    ❤️ <span class="like-count">{{ photo.like_count }}</span>
+                </button>
+                <!-- Nút bình luận dẫn đến photo_details -->
+                <a href="{{ url_for('photo_details', photo_id=photo.photo_id) }}" class="btn-comment">💬 {{ photo.comment_count }}</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
